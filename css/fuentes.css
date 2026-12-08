@@ -1,0 +1,35 @@
+/* Tipografías locales del sitio.
+   Los .woff2 viven en /fuentes y se precargan desde el <head> de cada
+   página para evitar el parpadeo de fuente (FOUT). */
+
+@font-face {
+    font-family: 'Orbitron';
+    src: url('../fuentes/orbitron-variable.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Rajdhani';
+    src: url('../fuentes/rajdhani-400.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Rajdhani';
+    src: url('../fuentes/rajdhani-700.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('../fuentes/chakra-petch-400.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}

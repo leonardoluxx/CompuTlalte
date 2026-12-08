@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>html,body{background-color:#0a0a0a;color:#f2f2f2;margin:0}</style>
+<meta name="theme-color" content="#1c1c1c">
+    <meta name="color-scheme" content="dark">
+    <title>Carrito de compras | Computlalte</title>
+    <link rel="icon" type="image/png" href="imagenes/interfaz/favicon.png">
+    <!-- Fuentes locales: se piden en paralelo al CSS para evitar el FOUT. -->
+    <link rel="preload" href="fuentes/orbitron-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fuentes.css?v=20261119">
+    <link rel="stylesheet" href="css/tokens.css?v=20261203">
+    <link rel="stylesheet" href="css/style-carrito.css?v=20261205">
+    <link rel="stylesheet" href="css/micro-interacciones.css?v=20261119">
+    <link rel="stylesheet" href="css/notificaciones.css?v=20261205">
+    
+</head>
+<body>
+    <!-- Misma barra que el resto de páginas interiores. -->
+    <header class="barra-superior">
+        <a class="logotipo-superior" href="index.html" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+        <a class="enlace-volver" href="index.html">Volver a la tienda</a>
+    </header>
+
+    <main class="contenido-pagina">
+        <header class="encabezado-carrito">
+            <p class="etiqueta-pagina">Tu selección</p>
+            <h1 id="titulo">Carrito de compras</h1>
+            <p class="descripcion-carrito">Revisa tus equipos, ajusta sus mejoras y confirma la compra cuando todo esté listo.</p>
+        </header>
+
+        <div class="disposicion-carrito" id="disposicion-carrito">
+            <section id="productos" aria-labelledby="cantidad">
+                <div class="cabecera-productos">
+                    <h2 id="cantidad">Mis productos</h2>
+                    <p class="cantidad-articulos" id="cantidad-articulos" role="status" aria-live="polite"></p>
+                </div>
+
+                <!-- Aquí se dibujan los productos que vienen de la tienda. -->
+                <div id="contenido"></div>
+            </section>
+
+            <aside id="resumen" aria-labelledby="titulo-resumen">
+                <h2 id="titulo-resumen">Resumen de compra</h2>
+
+                <dl class="lineas-resumen">
+                    <div>
+                        <dt>Artículos</dt>
+                        <dd id="subtotal">$0</dd>
+                    </div>
+                    <div>
+                        <dt>Envío</dt>
+                        <dd>Se calcula al pagar</dd>
+                    </div>
+                </dl>
+
+                <p id="total">Total: $0</p>
+                <p class="nota-resumen">Pago seguro por transferencia bancaria o tarjeta.</p>
+
+                <div id="botones">
+                    <a href="index.html" id="seguir">Seguir comprando</a>
+                    <button id="pagar" class="boton-brillante" type="button">Proceder al pago</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Detalle del producto: permite revisarlo sin salir del carrito. -->
+    <dialog class="modal-carrito" id="modal-detalle-carrito" aria-labelledby="detalle-nombre">
+        <div class="contenido-modal-carrito">
+            <button class="cerrar-modal-carrito" id="cerrar-detalle-carrito" type="button" aria-label="Cerrar detalles">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+
+            <div class="detalle-carrito">
+                <div class="detalle-imagen-marco">
+                    <img id="detalle-imagen" alt="">
+                </div>
+
+                <div class="detalle-texto">
+                    <div class="detalle-encabezado">
+                        <p class="detalle-marca" id="detalle-marca"></p>
+                        <span class="detalle-categoria" id="detalle-categoria"></span>
+                    </div>
+                    <h2 id="detalle-nombre"></h2>
+                    <p class="detalle-descripcion" id="detalle-descripcion"></p>
+
+                    <div class="detalle-bloque">
+                        <h3>Especificaciones</h3>
+                        <ul id="detalle-especificaciones"></ul>
+                    </div>
+
+                    <div class="detalle-bloque" id="detalle-bloque-opciones">
+                        <h3>Mejoras elegidas</h3>
+                        <div class="detalle-opciones" id="detalle-opciones"></div>
+                    </div>
+
+                    <p class="detalle-precio" id="detalle-precio"></p>
+
+                    <div class="acciones-modal">
+                        <button class="boton-secundario" id="editar-desde-detalle" type="button">Editar mejoras</button>
+                        <button class="boton-peligro" id="quitar-desde-detalle" type="button">Quitar del carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Editor de mejoras: mismas opciones que el detalle de la tienda. -->
+    <dialog class="modal-carrito" id="modal-editar-carrito" aria-labelledby="editar-nombre">
+        <form class="contenido-modal-carrito" id="form-editar-carrito" novalidate>
+            <button class="cerrar-modal-carrito" id="cerrar-editar-carrito" type="button" aria-label="Cerrar editor">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+
+            <p class="etiqueta-modal">Personaliza tu equipo</p>
+            <h2 id="editar-nombre"></h2>
+            <p class="nota-modal">Ajusta las mejoras y el precio se actualizará al instante.</p>
+
+            <div id="grupos-edicion-carrito"></div>
+
+            <p class="precio-edicion" id="editar-precio" role="status" aria-live="polite"></p>
+
+            <div class="acciones-modal">
+                <button class="boton-secundario" id="cancelar-editar" type="button">Cancelar</button>
+                <button class="boton-primario boton-brillante" type="submit">Guardar cambios</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="aviso-carrito" id="aviso-carrito" role="status" aria-live="polite"></div>
+
+    <!-- Datos del catálogo para mostrar especificaciones y precios base. -->
+    <!-- Sesión, configuración y permisos; el catálogo se carga por fetch. -->
+    <script src="api/bootstrap.php?v=20261119" fetchpriority="high"></script>
+    <script src="js/tienda-datos.js?v=20261123e"></script>
+    <script src="js/notificaciones.js?v=20261205"></script>
+    <script src="js/overlay-carga.js?v=20261119"></script>
+    <script src="js/scripts-carrito.js?v=20261205"></script>
+    
+</body>
+</html>
+
+

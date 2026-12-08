@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>html,body{background-color:#0a0a0a;color:#f2f2f2;margin:0}</style>
+<meta name="theme-color" content="#1c1c1c">
+    <meta name="color-scheme" content="dark">
+    <title>Crear cuenta | Computlalte</title>
+
+    <!-- Usa el mismo CSS del inicio de sesión para que las dos páginas se vean igual -->
+    <link rel="icon" type="image/png" href="imagenes/interfaz/favicon.png">
+    <!-- Fuentes locales: se piden en paralelo al CSS para evitar el FOUT. -->
+    <link rel="preload" href="fuentes/orbitron-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fuentes.css?v=20261119">
+    <link rel="stylesheet" href="css/tokens.css?v=20261203">
+    <link rel="stylesheet" href="css/style-login.css?v=20261219">
+    <link rel="stylesheet" href="css/micro-interacciones.css?v=20261119">
+    <link rel="stylesheet" href="css/notificaciones.css?v=20261120">
+    
+</head>
+<body>
+    <!-- Misma barra que el resto de páginas interiores. -->
+    <header class="barra-superior">
+        <a class="logotipo-superior" href="index.html" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+        <a class="enlace-volver" href="index.html">Volver a la tienda</a>
+    </header>
+
+    <div class="contenido-pagina">
+        <!-- Una sola tarjeta engloba el título, el formulario completo y el enlace. -->
+        <section class="tarjeta-registro" id="login" aria-labelledby="titulo">
+            <header class="cabecera-registro">
+                <p class="etiqueta-registro">Cuenta nueva</p>
+                <h1 id="titulo">Crear cuenta</h1>
+                <p class="descripcion-registro">Solo lo esencial para comprar y seguir tus pedidos. Puedes cambiar tus datos después desde <strong>Mi cuenta</strong>.</p>
+            </header>
+
+            <form id="formulario" novalidate>
+                <p class="titulo-grupo">Tus datos</p>
+                <div class="campos-registro">
+                    <div class="campo-registro">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" autocomplete="name" placeholder="Ej. Ana López">
+                    </div>
+
+                    <div class="campo-registro">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+                    </div>
+
+                    <div class="campo-registro campo-ancho">
+                        <label for="direccion">Dirección de envío</label>
+                        <input type="text" id="direccion" autocomplete="street-address" placeholder="Calle, número, colonia, ciudad">
+                        <p class="ayuda-campo">La usamos para calcular el envío. Puedes cambiarla al pagar.</p>
+                    </div>
+                </div>
+
+                <p class="titulo-grupo">Seguridad</p>
+                <div class="campos-registro">
+                    <div class="campo-registro">
+                        <label for="clave">Contraseña</label>
+                        <div class="campo-clave">
+                            <input type="password" id="clave" autocomplete="new-password">
+                            <button type="button" id="ver-clave">Mostrar</button>
+                        </div>
+                        <p class="ayuda-campo">Mínimo 8 caracteres.</p>
+                    </div>
+
+                    <div class="campo-registro">
+                        <label for="clave2">Confirmar contraseña</label>
+                        <input type="password" id="clave2" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <!-- Preferencia opcional: se puede cambiar después desde Mi cuenta. -->
+                <fieldset class="preferencia-pago">
+                    <legend>Método de pago preferido <span>Opcional</span></legend>
+                    <p class="nota-preferencia">Lo usaremos para agilizar tu próxima compra. Puedes cambiarlo cuando quieras desde Mi cuenta.</p>
+
+                    <div class="opciones-pago">
+                        <label class="opcion-pago">
+                            <input type="radio" name="metodo-pago" value="transferencia">
+                            <span>Transferencia</span>
+                        </label>
+
+                        <label class="opcion-pago">
+                            <input type="radio" name="metodo-pago" value="tarjeta">
+                            <span>Tarjeta</span>
+                        </label>
+
+                        <label class="opcion-pago">
+                            <input type="radio" name="metodo-pago" value="" checked>
+                            <span>Decidir al pagar</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <p id="mensaje" role="alert"></p>
+
+                <button type="submit" id="entrar" class="boton-brillante">Crear cuenta</button>
+            </form>
+
+            <p id="registro">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+        </section>
+    </div>
+
+    <script src="js/notificaciones.js?v=20261120"></script>
+    <script src="js/navegacion.js?v=20261119"></script>
+    <script src="js/scripts-registro.js?v=20261119"></script>
+    
+</body>
+</html>

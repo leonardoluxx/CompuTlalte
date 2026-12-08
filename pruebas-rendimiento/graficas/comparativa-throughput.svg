@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="200" fill="#ffffff"/>
+<text x="20" y="28" font-size="20" font-weight="bold" fill="#1c1c1c">Comparativa: throughput medio por prueba</text>
+<text x="390" y="75" font-size="15" fill="#333" text-anchor="end">pico</text>
+<rect x="400" y="60" width="440.0" height="16" rx="2" fill="#0b6bcb" fill-opacity="0.85"/>
+<text x="848.0" y="75" font-size="14" fill="#333">79,8 req/s</text>
+<text x="390" y="105" font-size="15" fill="#333" text-anchor="end">carga-mixta</text>
+<rect x="400" y="90" width="315.9" height="16" rx="2" fill="#0b6bcb" fill-opacity="0.85"/>
+<text x="723.9" y="105" font-size="14" fill="#333">57,3 req/s</text>
+<text x="390" y="135" font-size="15" fill="#333" text-anchor="end">carga-lectura</text>
+<rect x="400" y="120" width="259.6" height="16" rx="2" fill="#0b6bcb" fill-opacity="0.85"/>
+<text x="667.6" y="135" font-size="14" fill="#333">47,1 req/s</text>
+<text x="390" y="165" font-size="15" fill="#333" text-anchor="end">estres</text>
+<rect x="400" y="150" width="244.7" height="16" rx="2" fill="#0b6bcb" fill-opacity="0.85"/>
+<text x="652.7" y="165" font-size="14" fill="#333">44,4 req/s</text>
+</svg>

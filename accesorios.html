@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>html,body{background-color:#0a0a0a;color:#f2f2f2;margin:0}</style>
+<meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Computlalte: accesorios de alto rendimiento para gaming, desarrollo y uso diario.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Computlalte | Accesorios">
+    <meta property="og:description" content="Catálogo de accesorios gamer y profesionales con precios en pesos mexicanos: audio, ratones, energía, teclados y monitores.">
+    <title>Computlalte | Accesorios</title>
+    <link rel="icon" type="image/png" href="imagenes/interfaz/favicon.png">
+    <link rel="preload" as="image" href="imagenes/anuncios/imagen-mouse-accesorios-add.jpg" fetchpriority="high">
+    <!-- Fuentes locales: se piden en paralelo al CSS para evitar el FOUT. -->
+    <link rel="preload" href="fuentes/orbitron-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fuentes.css?v=20261119">
+    <link rel="stylesheet" href="css/tokens.css?v=20261203">
+    <link rel="stylesheet" href="css/catalogo-accesorios.css?v=20261119">
+    <link rel="stylesheet" href="css/micro-interacciones.css?v=20261119">
+    <link rel="stylesheet" href="css/notificaciones.css?v=20261205">
+    <link rel="stylesheet" href="css/editor-visual.css?v=20261123c">
+    <link rel="stylesheet" href="css/mega-menu.css?v=20261119">
+    <link rel="stylesheet" href="css/mejoras-tienda.css?v=20261205">
+    
+</head>
+<body>
+    <header class="encabezado-sitio" id="inicio">
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+            <div class="inicio-navegacion">
+                <button class="boton-icono boton-menu" type="button" aria-label="Abrir menú" aria-controls="menu-movil" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+                </button>
+                <a class="logotipo" href="index.html#inicio" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+            </div>
+            <ul class="enlaces-navegacion">
+                <li class="menu-desplegable menu-mega">
+                    <a class="enlace-navegacion" href="index.html#computadoras">Computadoras <svg class="flecha-desplegable" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
+                    <div class="contenido-mega" role="group" aria-label="Categorías de computadoras">
+                        <div class="mega-cuadricula">
+                            <a class="mega-opcion" href="index.html#juegos">
+                                <span class="mega-imagen">
+                                    <img src="imagenes/computadoras-gaming/pc-vengeance/pc-juego-corsair-vengeance-a7500-11.avif" alt="Computadora gamer con monitor y escritorio iluminado" loading="lazy">
+                                </span>
+                                <span class="mega-etiqueta">Para Juegos</span>
+                            </a>
+                            <a class="mega-opcion" href="index.html#desarrollo">
+                                <span class="mega-imagen">
+                                    <img src="imagenes/computadoras-uso-diario/asus-zeenbok-14/asus-zenbook-3.jpg" alt="Computadora portátil para desarrollo y programación" loading="lazy">
+                                </span>
+                                <span class="mega-etiqueta">Desarrollo</span>
+                            </a>
+                            <a class="mega-opcion" href="index.html#uso-diario">
+                                <span class="mega-imagen">
+                                    <img src="imagenes/computadoras-desarrollo/mac-macbook-pro-16/mac-macbook-pro-finish-select-202610-16inch-spaceblack.webp" alt="Computadora portátil para uso diario" loading="lazy">
+                                </span>
+                                <span class="mega-etiqueta">Uso Diario</span>
+                            </a>
+                        </div>
+                        <a class="mega-ver-todo boton-brillante" href="index.html#catalogo">
+                            Ver catálogo de computadoras
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                        </a>
+                    </div>
+                </li>
+                <li><a class="enlace-navegacion" href="#accesorios">Accesorios</a></li>
+                <li class="menu-desplegable menu-ofertas">
+                    <a class="enlace-navegacion" href="ofertas.html">Ofertas <svg class="flecha-desplegable" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
+                    <ul class="contenido-ofertas" aria-label="Ofertas">
+                        <li><a href="ofertas.html#ofertas-semana">Ofertas de la semana</a></li>
+                        <li><a href="ofertas.html#descuentos-educativos">Descuentos educativos</a></li>
+                        <li><a href="ofertas.html#promociones-especiales">Promociones especiales</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="iconos-navegacion" aria-label="Accesos rápidos">
+                <button class="boton-icono boton-abrir-busqueda" id="abrir-busqueda" type="button" aria-label="Buscar productos" aria-haspopup="dialog" aria-controls="modal-busqueda">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
+                </button>
+                <a class="boton-icono" href="cuenta.html" aria-label="Mi cuenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                </a>
+                <a class="boton-icono boton-carrito" href="carrito.html" aria-label="Carrito de compras">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                    <span class="indicador-carrito" aria-hidden="true" hidden></span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="seccion-anuncio" data-editor-grupo="accesorios.hero" data-editor-titulo="Portada de Accesorios" data-editor-imagen="imagen_accesorios">
+        <div class="contenido-anuncio">
+            <h1 data-contenido="accesorios.hero.titulo" data-etiqueta="Título">ATTACK SHARK R3</h1>
+            <p class="subtitulo" data-contenido="accesorios.hero.subtitulo" data-etiqueta="Subtítulo">Precisión extrema en solo 46 gramos.</p>
+            <p class="descripcion" data-contenido="accesorios.hero.descripcion" data-etiqueta="Descripción">Mouse ultraligero con cuerpo de aleación de magnesio, sensor óptico PixArt PAW3395, tasa de sondeo de 8000 Hz y conectividad triple. Diseñado para los desafíos más extremos.</p>
+            <a href="#accesorios" id="boton-comprar-anuncio" class="boton-comprar boton-brillante" data-contenido="accesorios.hero.boton" data-etiqueta="Texto del botón">Comprar ahora</a>
+        </div>
+    </section>
+
+    <section class="titulo-categoria" id="accesorios" data-revelar data-editor-grupo="accesorios" data-editor-titulo="Accesorios">
+        <h2><span data-contenido="accesorios.titulo" data-etiqueta="Título">Accesorios</span> <span class="texto-rojo" data-contenido="accesorios.acento" data-etiqueta="Título rojo">de alto rendimiento</span></h2>
+        <p class="descripcion-categoria" data-contenido="accesorios.descripcion" data-etiqueta="Descripción">Piezas pensadas para completar tu equipo, ganar precisión y mejorar tu espacio de juego o trabajo. Filtra por categoría, disponibilidad y precio para encontrar las tuyas.</p>
+    </section>
+
+    <div class="contenedor-catalogo-con-filtros" id="contenedor-catalogo">
+        <section class="barra-controles-catalogo" aria-label="Controles del catálogo">
+            <button class="boton-alternar-filtros" id="alternar-filtros" type="button" aria-expanded="true" aria-controls="filtros-accesorios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5L4 5Z" /></svg>
+                <span id="texto-alternar-filtros">Ocultar filtro</span>
+            </button>
+
+            <div class="grupo-orden">
+                <label class="etiqueta-orden" for="orden-accesorios">Ordenar por:</label>
+                <select id="orden-accesorios" class="campo-orden">
+                    <option value="destacados" selected>Destacados</option>
+                    <option value="mas-vendidos">Más vendidos</option>
+                    <option value="nombre-asc">Alfabéticamente A-Z</option>
+                    <option value="nombre-desc">Alfabéticamente Z-A</option>
+                    <option value="precio-ascendente">Precio: Menor a Mayor</option>
+                    <option value="precio-descendente">Precio: Mayor a Menor</option>
+                    <option value="fecha-nuevos">Fecha: Más nuevos</option>
+                </select>
+            </div>
+
+            <p class="conteo-resultado" id="conteo-accesorios" role="status" aria-live="polite">0 artículos encontrados</p>
+        </section>
+
+        <aside class="panel-filtros" id="filtros-accesorios" aria-label="Filtros de accesorios">
+            <!-- Ancho fijo: al colapsar la columna, el texto interno no se aplasta. -->
+            <div class="interior-panel-filtros">
+            <section class="grupo-filtros">
+                <h3>Disponibilidad</h3>
+                <ul class="lista-filtros">
+                    <li>
+                        <label>
+                            <input type="checkbox" name="disponibilidad" value="disponible" checked>
+                            <span>En existencia</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="disponibilidad" value="agotado" checked>
+                            <span>Agotado</span>
+                        </label>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="grupo-filtros">
+                <h3>Categoría</h3>
+                <ul class="lista-filtros">
+                    <li>
+                        <label>
+                            <input type="checkbox" name="categoria-accesorio" value="Audio">
+                            <span>Audio</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="categoria-accesorio" value="Energía y Cables">
+                            <span>Energía y Cables</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="categoria-accesorio" value="Mouse">
+                            <span>Mouse</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="categoria-accesorio" value="Teclados">
+                            <span>Teclados</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="categoria-accesorio" value="Monitores">
+                            <span>Monitores</span>
+                        </label>
+                    </li>
+                </ul>
+            </section>
+
+            <div class="acciones-filtros">
+                <button class="boton-limpiar-filtros" id="limpiar-filtros" type="button">Limpiar filtros</button>
+            </div>
+            </div>
+        </aside>
+
+        <main class="contenedor-catalogo">
+            <section class="seccion-catalogo" id="catalogo-accesorios" aria-label="Catálogo de accesorios">
+                <div class="estado-vacio-catalogo" id="sin-resultados-accesorios" role="status" hidden>
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <rect x="6" y="12" width="52" height="34" rx="4" />
+                        <path d="M22 54h20M32 46v8" />
+                        <path d="M22 27h4M38 27h4M24 36c4-4 12-4 16 0" />
+                    </svg>
+                    <h3>Sin resultados</h3>
+                    <p>Ni la mejor tarjeta gráfica puede renderizar estos filtros. Intenta limpiar los filtros para ver todo nuestro catálogo.</p>
+                    <button class="boton-vacio-catalogo" id="limpiar-vacio-accesorios" type="button">Limpiar Filtros</button>
+                </div>
+                <div class="rejilla-productos" id="rejilla-accesorios"></div>
+            </section>
+        </main>
+    </div>
+
+    <dialog class="modal-producto" id="modal-producto" aria-labelledby="modal-titulo" tabindex="-1">
+        <div class="contenido-modal-producto">
+            <section class="galeria-producto" aria-label="Galería de imágenes del producto">
+                <div class="marco-imagen-producto">
+                    <img class="imagen-principal-producto" id="imagen-principal-producto" alt="">
+                    <button class="control-galeria control-galeria-anterior" id="imagen-anterior" type="button" aria-label="Ver imagen anterior">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+                    </button>
+                    <button class="control-galeria control-galeria-siguiente" id="imagen-siguiente" type="button" aria-label="Ver imagen siguiente">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                    </button>
+                </div>
+                <div class="miniaturas-producto" id="miniaturas-producto" role="group" aria-label="Miniaturas. También puedes usar las flechas sobre la imagen"></div>
+            </section>
+            <section class="informacion-producto">
+                <div class="encabezado-detalle-producto">
+                    <div>
+                        <p class="categoria-producto" id="categoria-producto"></p>
+                        <h2 id="modal-titulo"></h2>
+                    </div>
+                    <button class="reseñas-modal" id="reseñas-modal" type="button" aria-label="Ver reseñas del producto" title="Ver reseñas del producto"></button>
+                    <button class="boton-cerrar-modal" id="cerrar-modal-producto" type="button" aria-label="Cerrar detalles">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                    </button>
+                </div>
+                <p class="precio-producto" id="precio-producto"></p>
+                <p class="descripcion-producto" id="descripcion-producto"></p>
+                <div class="listas-detalles-producto" id="listas-detalles-producto">
+                    <section class="lista-detalle">
+                        <h3>Características clave</h3>
+                        <ul id="caracteristicas-producto"></ul>
+                    </section>
+                    <section class="lista-detalle">
+                        <h3>Especificaciones técnicas</h3>
+                        <ul id="especificaciones-producto"></ul>
+                    </section>
+                </div>
+                <button class="boton-mostrar-mas" id="alternar-detalles" type="button" aria-expanded="false" aria-controls="listas-detalles-producto" hidden>Mostrar más</button>
+                <button class="boton-comprar-modal boton-brillante" id="comprar-producto" type="button">Comprar ahora</button>
+                <p class="estado-compra-producto" id="estado-compra-producto" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+    </dialog>
+
+    <!-- Modal de reseñas del producto (flotante, glassmorphism). -->
+    <dialog class="modal-resenas" id="modal-resenas" aria-labelledby="titulo-resenas" tabindex="-1">
+        <div class="contenido-modal-resenas">
+            <header class="encabezado-resenas">
+                <div>
+                    <p class="etiqueta-resenas">RESEÑAS DEL PRODUCTO</p>
+                    <h2 id="titulo-resenas">Reseñas</h2>
+                    <p class="promedio-resenas" id="promedio-resenas">0.0 ★</p>
+                </div>
+                <button class="boton-cerrar-modal" id="cerrar-modal-resenas" type="button" aria-label="Cerrar reseñas">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+            </header>
+            <div class="lista-resenas" id="lista-resenas"></div>
+            <div class="acciones-resenas">
+                <p class="aviso-resena" id="aviso-resena" hidden>Necesitas <a href="login.html">iniciar sesión</a> para dejar tu reseña.</p>
+                <button class="boton-escribir-resena" id="escribir-resena" type="button">Escribir una reseña</button>
+            </div>
+            <form class="form-resena" id="form-resena" hidden>
+                <p class="publicar-como" id="resena-como" hidden></p>
+                <div class="campo-resena">
+                    <span>Calificación</span>
+                    <div class="estrellas-resena" id="estrellas-resena" role="group" aria-label="Elige tu calificación">
+                        <button type="button" data-valor="1" aria-label="1 estrella" aria-pressed="false">★</button>
+                        <button type="button" data-valor="2" aria-label="2 estrellas" aria-pressed="false">★</button>
+                        <button type="button" data-valor="3" aria-label="3 estrellas" aria-pressed="false">★</button>
+                        <button type="button" data-valor="4" aria-label="4 estrellas" aria-pressed="false">★</button>
+                        <button type="button" data-valor="5" aria-label="5 estrellas" aria-pressed="false">★</button>
+                    </div>
+                </div>
+                <label class="campo-resena">
+                    <span>Comentario</span>
+                    <textarea id="resena-comentario" rows="3" maxlength="500" placeholder="¿Qué te pareció este producto? (opcional)"></textarea>
+                </label>
+                <div class="acciones-form-resena">
+                    <button class="boton-cancelar-resena" id="cancelar-resena" type="button">Cancelar</button>
+                    <button class="boton-enviar-resena boton-brillante" type="submit">Enviar reseña</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog class="modal-busqueda" id="modal-busqueda" aria-labelledby="titulo-busqueda" tabindex="-1">
+        <div class="contenido-busqueda">
+            <div class="encabezado-busqueda">
+                <div>
+                    <p class="etiqueta-busqueda">CATÁLOGO COMPUTLALTE</p>
+                    <h2 id="titulo-busqueda">Buscar productos</h2>
+                </div>
+                <button class="boton-cerrar-modal" id="cerrar-busqueda" type="button" aria-label="Cerrar búsqueda">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+            </div>
+            <label class="etiqueta-campo-busqueda" for="campo-busqueda">¿Qué estás buscando?</label>
+            <input class="campo-busqueda" id="campo-busqueda" type="search" autocomplete="off" placeholder="Escribe un producto, marca o componente" aria-autocomplete="list" aria-controls="resultados-busqueda">
+            <p class="estado-busqueda" id="estado-busqueda" role="status" aria-live="polite">Empieza a escribir para ver sugerencias.</p>
+            <div class="resultados-busqueda" id="resultados-busqueda" role="listbox" aria-label="Productos vistos y sugerencias"></div>
+            <div class="historial-busqueda" id="historial-busqueda" hidden>
+                <div class="encabezado-historial">
+                    <p class="titulo-historial">Búsquedas recientes</p>
+                    <button class="boton-limpiar-historial" id="limpiar-historial" type="button">Borrar historial</button>
+                </div>
+                <div class="etiquetas-historial" id="etiquetas-historial"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <div class="menu-movil" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="true" inert>
+        <div class="encabezado-menu-movil">
+            <a class="logotipo" href="index.html#inicio" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+            <button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar menú">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+        </div>
+        <nav class="navegacion-movil" aria-label="Navegación móvil">
+            <div>
+                <button class="enlace-movil boton-acordeon" type="button" aria-expanded="false" aria-controls="opciones-movil">
+                    <span>Computadoras</span>
+                    <svg class="flecha-acordeon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <div class="submenu-movil" id="opciones-movil" inert>
+                    <a href="index.html#juegos">Para Juegos</a>
+                    <a href="index.html#desarrollo">Desarrollo</a>
+                    <a href="index.html#uso-diario">Uso Diario</a>
+                </div>
+            </div>
+            <a class="enlace-movil" href="#accesorios">Accesorios</a>
+            <a class="enlace-movil" href="ofertas.html">Ofertas</a>
+        </nav>
+        <div class="pie-menu-movil">COMPUTLALTE SOMOS TU MEJOR OPCIÓN<span class="corazon">❤</span></div>
+    </div>
+
+    <!-- Pie de página: marca, navegación rápida y datos de contacto. -->
+    <footer class="pie-sitio">
+        <div class="contenido-pie">
+            <div class="marca-pie">
+                <a class="logotipo-pie" href="index.html#inicio" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+                <p class="lema-pie">Computadoras y accesorios de alto rendimiento para juegos, desarrollo y uso diario.</p>
+            </div>
+
+            <nav class="columna-pie" aria-labelledby="titulo-pie-tienda">
+                <h2 class="titulo-pie" id="titulo-pie-tienda">Tienda</h2>
+                <ul>
+                    <li><a href="index.html#computadoras">Computadoras</a></li>
+                    <li><a href="#accesorios">Accesorios</a></li>
+                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="cuenta.html">Mi cuenta</a></li>
+                </ul>
+            </nav>
+
+            <div class="columna-pie">
+                <h2 class="titulo-pie">Contacto</h2>
+                <ul>
+                    <li><a href="mailto:contacto@computlalte.com">contacto@computlalte.com</a></li>
+                    <li>Lun a Vie · 9:00 a 18:00</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pie-inferior">
+            <p>© 2026 Computlalte. Todos los derechos reservados.</p>
+            <p class="lema-corto">SOMOS TU MEJOR OPCIÓN <span class="corazon-pie">❤</span></p>
+        </div>
+    </footer>
+
+    <!-- Encuesta de satisfacción (flotante, discreta). -->
+    <div class="encuesta-sitio oculta" id="encuesta-sitio" hidden role="dialog" aria-label="Encuesta de satisfacción">
+        <button class="encuesta-cerrar" id="encuesta-cerrar" type="button" aria-label="Cerrar encuesta">×</button>
+        <p class="encuesta-titulo">¿Cómo fue tu experiencia en Computlalte?</p>
+        <div class="encuesta-estrellas" id="encuesta-estrellas">
+            <button type="button" data-valor="1" aria-label="1 estrella">★</button>
+            <button type="button" data-valor="2" aria-label="2 estrellas">★</button>
+            <button type="button" data-valor="3" aria-label="3 estrellas">★</button>
+            <button type="button" data-valor="4" aria-label="4 estrellas">★</button>
+            <button type="button" data-valor="5" aria-label="5 estrellas">★</button>
+        </div>
+        <label class="encuesta-campo">
+            <span>¿Qué tan fácil te resultó comprar?</span>
+            <select id="encuesta-facilidad">
+                <option value="">Sin responder</option>
+                <option value="5">Muy fácil</option>
+                <option value="4">Fácil</option>
+                <option value="3">Normal</option>
+                <option value="2">Complicado</option>
+                <option value="1">Muy complicado</option>
+            </select>
+        </label>
+        <label class="encuesta-campo">
+            <span>¿Qué fue lo más difícil o qué mejorarías? (opcional)</span>
+            <textarea id="encuesta-comentario" rows="2" maxlength="400"></textarea>
+        </label>
+        <button class="encuesta-enviar boton-brillante" id="encuesta-enviar" type="button">Enviar</button>
+        <p class="encuesta-gracias" id="encuesta-gracias" hidden>¡Gracias por tu feedback!</p>
+    </div>
+
+    <!-- Sesión, configuración y permisos; el catálogo se carga por fetch. -->
+    <script src="api/bootstrap.php?v=20261119" fetchpriority="high"></script>
+    <script src="js/tienda-datos.js?v=20261123e" defer></script>
+    <script src="js/notificaciones.js?v=20261205" defer></script>
+    <script src="js/overlay-carga.js?v=20261119" defer></script>
+    <script src="js/script.js?v=20261205" defer></script>
+    <script src="js/encuesta.js?v=20261203" defer></script>
+    <script src="js/contador-carrito.js?v=20261205" defer></script>
+    <!-- Revelado al hacer scroll de las tarjetas del catálogo. -->
+    <script src="js/micro-interacciones.js?v=20261205" defer></script>
+    <!-- Lápices de edición visual (solo administrador). -->
+    <script src="js/editor-visual.js?v=20261203" defer></script>
+    
+</body>
+</html>
+
+

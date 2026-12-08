@@ -1,0 +1,13 @@
+# Los archivos de texto usan fin de línea LF en todos los sistemas.
+* text=auto eol=lf
+
+# Imágenes, tipografías y documentos son binarios: Git no debe tocarlos.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.woff2 binary
+*.docx binary
+*.pdf binary

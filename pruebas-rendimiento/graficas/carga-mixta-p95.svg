@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="320" fill="#ffffff"/>
+<text x="70" y="24" font-size="20" font-weight="bold" fill="#1c1c1c">carga-mixta: p95 por minuto</text>
+<line x1="70" y1="270.0" x2="930" y2="270.0" stroke="#e6e6e6"/>
+<text x="62" y="274.0" font-size="14" fill="#666" text-anchor="end">0</text>
+<line x1="70" y1="224.0" x2="930" y2="224.0" stroke="#e6e6e6"/>
+<text x="62" y="228.0" font-size="14" fill="#666" text-anchor="end">101</text>
+<line x1="70" y1="178.0" x2="930" y2="178.0" stroke="#e6e6e6"/>
+<text x="62" y="182.0" font-size="14" fill="#666" text-anchor="end">202</text>
+<line x1="70" y1="132.0" x2="930" y2="132.0" stroke="#e6e6e6"/>
+<text x="62" y="136.0" font-size="14" fill="#666" text-anchor="end">304</text>
+<line x1="70" y1="86.0" x2="930" y2="86.0" stroke="#e6e6e6"/>
+<text x="62" y="90.0" font-size="14" fill="#666" text-anchor="end">405</text>
+<line x1="70" y1="40.0" x2="930" y2="40.0" stroke="#e6e6e6"/>
+<text x="62" y="44.0" font-size="14" fill="#666" text-anchor="end">506</text>
+<text x="70.0" y="290" font-size="14" fill="#666" text-anchor="middle">0</text>
+<text x="356.7" y="290" font-size="14" fill="#666" text-anchor="middle">1</text>
+<text x="643.3" y="290" font-size="14" fill="#666" text-anchor="middle">2</text>
+<text x="930.0" y="290" font-size="14" fill="#666" text-anchor="middle">3</text>
+<text x="500.0" y="310" font-size="14" fill="#666" text-anchor="middle">minuto</text>
+<text x="16" y="155.0" font-size="14" fill="#666" transform="rotate(-90 16 155.0)" text-anchor="middle">ms</text>
+<polygon points="70,270 70.0,110.0 356.7,75.0 643.3,40.0 930.0,140.0 930,270" fill="#e2001a" fill-opacity="0.10"/>
+<polyline points="70.0,110.0 356.7,75.0 643.3,40.0 930.0,140.0" fill="none" stroke="#e2001a" stroke-width="2.5"/>
+<circle cx="70.0" cy="110.0" r="3" fill="#e2001a"/>
+<circle cx="356.7" cy="75.0" r="3" fill="#e2001a"/>
+<circle cx="643.3" cy="40.0" r="3" fill="#e2001a"/>
+<circle cx="930.0" cy="140.0" r="3" fill="#e2001a"/>
+</svg>

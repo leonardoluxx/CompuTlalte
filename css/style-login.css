@@ -1,0 +1,544 @@
+/* Mismas variables de color y tipografía que la portada y la cuenta, para que
+   iniciar sesión y registrarse se sientan parte del mismo sitio. */
+:root{
+    --color-fondo: #1c1c1c;
+    --color-barra: #111111;
+    --color-panel: #111111;
+    --color-texto: #f5f5f5;
+    --color-atenuado: #a3a3a3;
+    --color-linea: #2b2b2b;
+    --color-acento: #ff0033;
+    --fuente-titulos: 'Orbitron', sans-serif;
+    --fuente-interfaz: 'Rajdhani', sans-serif;
+    --fuente-lectura: 'Chakra Petch', sans-serif;
+}
+
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
+html{
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--color-fondo);
+}
+
+body{
+    font-family: var(--fuente-lectura);
+    color: var(--color-texto);
+    background:
+        radial-gradient(circle at 50% -20%, rgb(255 0 51 / 12%), transparent 45%),
+        var(--color-fondo);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Relleno del contenido: la barra superior queda a todo lo ancho. */
+.contenido-pagina{
+    padding: clamp(22px, 5vw, 42px) 15px 64px;
+}
+
+/* Barra superior con el logotipo y el enlace de regreso a la tienda. */
+.barra-superior{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 70px;
+    padding: 0 clamp(16px, 4vw, 42px);
+    background: var(--color-barra);
+    border-bottom: 1px solid #303030;
+}
+
+.logotipo-superior{
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-texto);
+    font-family: var(--fuente-titulos);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logotipo-superior span{
+    font-weight: 400;
+}
+
+.logotipo-superior b{
+    color: var(--color-acento);
+    font-weight: 850;
+}
+
+.enlace-volver{
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-atenuado);
+    font-family: var(--fuente-interfaz);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.enlace-volver:hover,
+.enlace-volver:focus-visible{
+    color: var(--color-texto);
+}
+
+@media (max-width: 360px){
+    .enlace-volver{
+        font-size: 15px;
+    }
+}
+
+/* Una sola tarjeta contiene título, formulario completo y enlace. */
+.tarjeta-registro{
+    position: relative;
+    width: min(100%, 600px);
+    margin: 0 auto;
+    padding: clamp(22px, 4vw, 34px);
+    background:
+        radial-gradient(130% 110% at 0% 0%, rgb(255 0 51 / 9%), transparent 46%),
+        #121212;
+    border: 1px solid #303030;
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 45%);
+}
+
+.cabecera-registro{
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #292929;
+}
+
+.etiqueta-registro{
+    margin: 0 0 6px;
+    color: var(--color-acento);
+    font-family: var(--fuente-interfaz);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.tarjeta-registro #titulo{
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.15;
+    text-align: left;
+}
+
+.descripcion-registro{
+    max-width: 46ch;
+    margin: 0;
+    color: #b9b9b9;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.descripcion-registro strong{
+    color: #f0f0f0;
+}
+
+.titulo-grupo{
+    margin: 22px 0 10px;
+    color: #e9e9e9;
+    font-family: var(--fuente-interfaz);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.campos-registro{
+    display: grid;
+    gap: 14px 18px;
+}
+
+.campo-registro{
+    min-width: 0;
+}
+
+.campo-registro label{
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.campo-registro input{
+    margin-bottom: 0;
+}
+
+.ayuda-campo{
+    margin: 5px 0 0;
+    color: #8f8f8f;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+@media (min-width: 640px){
+    .campos-registro{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .campo-ancho{
+        grid-column: 1 / -1;
+    }
+}
+
+/* Canto de luz superior: el mismo detalle de vidrio de la tarjeta
+   de inicio de sesión, para que registrarse se sienta parte del
+   mismo sistema visual. */
+#login::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 14%;
+    left: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 18%), transparent);
+    pointer-events: none;
+}
+
+label{
+    display: block;
+    color: var(--color-texto);
+    font-family: var(--fuente-interfaz);
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+}
+
+/* font-size de 16px o más evita que el iPhone haga zoom solo al tocar el campo */
+input{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    background-color: #1c1c1c;
+    color: var(--color-texto);
+    border: 1px solid #3a3a3a;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: var(--fuente-lectura);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus{
+    outline: 2px solid var(--color-acento);
+    outline-offset: 1px;
+    border-color: var(--color-acento);
+}
+
+.campo-clave{
+    position: relative;
+}
+
+.campo-clave input{
+    padding-right: 90px;
+}
+
+#ver-clave{
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 42px;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--color-acento);
+    border: none;
+    cursor: pointer;
+    font-family: var(--fuente-interfaz);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: filter 0.2s ease;
+}
+
+#ver-clave:hover{
+    filter: brightness(1.25);
+}
+
+/* Selector de método de pago del registro. Es opcional: si no se elige nada,
+   el checkout pedirá el método antes de cobrar. */
+.preferencia-pago{
+    min-width: 0;
+    margin: 24px 0 0;
+    padding: 16px;
+    background: #161616;
+    border: 1px solid #2f2f2f;
+    border-radius: 8px;
+}
+
+.preferencia-pago legend{
+    padding: 0 6px;
+    color: var(--color-texto);
+    font-family: var(--fuente-interfaz);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.preferencia-pago legend span{
+    margin-left: 6px;
+    color: var(--color-atenuado);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.nota-preferencia{
+    margin: 0 0 12px;
+    color: var(--color-atenuado);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.opciones-pago{
+    display: grid;
+    gap: 8px;
+}
+
+.opcion-pago{
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 10px 12px;
+    background: #1a1a1a;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    color: var(--color-texto);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.opcion-pago:hover{
+    border-color: #666666;
+}
+
+.opcion-pago:has(input:checked){
+    background: rgb(255 0 51 / 8%);
+    border-color: var(--color-acento);
+}
+
+.opcion-pago:has(input:focus-visible){
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* El radio real queda oculto, pero sigue siendo accesible con teclado. */
+.opcion-pago input{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opcion-pago span{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.opcion-pago span::before{
+    content: "";
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    background: #111111;
+    border: 1px solid #5a5a5a;
+    border-radius: 50%;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.opcion-pago input:checked + span::before{
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    box-shadow: inset 0 0 0 3px #1a1a1a;
+}
+
+#mensaje{
+    color: #ff6b6b;
+    min-height: 1.2em;
+    margin: 14px 0 14px 0;
+}
+
+#entrar{
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-acento);
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--fuente-interfaz);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+#entrar:hover{
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+#entrar:focus-visible{
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+#registro{
+    margin: 20px 0 0;
+    padding-top: 16px;
+    color: var(--color-atenuado);
+    font-size: 14px;
+    text-align: center;
+    border-top: 1px solid #292929;
+}
+
+#registro a{
+    display: inline-block;
+    padding: 6px 2px;
+    color: var(--color-acento);
+    font-weight: 700;
+    transition: filter 0.2s ease;
+}
+
+#registro a:hover{
+    filter: brightness(1.25);
+}
+
+@media (prefers-reduced-motion: reduce){
+    body{
+        animation: none;
+    }
+
+    #entrar:hover{
+        transform: none;
+    }
+
+    .opcion-pago,
+    .opcion-pago span::before{
+        transition: none;
+    }
+}
+
+/* Accesos de prueba: bloque informativo debajo del formulario. */
+.credenciales-prueba{
+    width: min(100%, 400px);
+    margin: 18px auto 0;
+    padding: 16px 18px;
+    background: #161616;
+    border: 1px dashed #3a3a3a;
+    border-radius: 10px;
+}
+
+.titulo-credenciales{
+    margin: 0 0 10px;
+    color: var(--color-atenuado);
+    font-family: var(--fuente-interfaz);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.credenciales-prueba ul{
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.credenciales-prueba li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-texto);
+    font-family: var(--fuente-interfaz);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.credenciales-prueba code{
+    padding: 3px 8px;
+    background: #0d0d0d;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    color: #d8d8d8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+}
+
+.nota-credenciales{
+    margin: 12px 0 0;
+    color: var(--color-atenuado);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px){
+    .contenido-pagina{
+        padding: 18px 12px 48px;
+    }
+
+    .tarjeta-registro{
+        padding: 20px 16px 18px;
+        border-radius: 14px;
+    }
+
+    .cabecera-registro{
+        margin-bottom: 18px;
+        padding-bottom: 15px;
+    }
+}
+
+@media (max-width: 380px){
+    .barra-superior{
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    .logotipo-superior{
+        font-size: 16px;
+    }
+
+    .enlace-volver{
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px){
+    .tarjeta-registro{
+        padding: 16px 13px 15px;
+    }
+
+    #ver-clave{
+        padding: 0 10px;
+    }
+}

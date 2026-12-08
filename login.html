@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>html,body{background-color:#0a0a0a;color:#f2f2f2;margin:0}</style>
+<meta name="theme-color" content="#1c1c1c">
+    <meta name="color-scheme" content="dark">
+    <title>Iniciar sesión | Computlalte</title>
+    <link rel="icon" type="image/png" href="imagenes/interfaz/favicon.png">
+    <!-- Fuentes locales: se piden en paralelo al CSS para evitar el FOUT. -->
+    <link rel="preload" href="fuentes/orbitron-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fuentes.css?v=20261119">
+    <link rel="stylesheet" href="css/tokens.css?v=20261203">
+    <link rel="stylesheet" href="css/login-cinematico.css?v=20261202">
+    <link rel="stylesheet" href="css/micro-interacciones.css?v=20261119">
+    <!-- Avisos flotantes: el sondeo de la solicitud de contraseña los usa
+         para avisar en tiempo real cuando el administrador responde. -->
+    <link rel="stylesheet" href="css/notificaciones.css?v=20261120">
+    
+</head>
+<body>
+    <!-- Misma barra que el resto de páginas interiores. -->
+    <header class="barra-superior">
+        <a class="logotipo-superior" href="index.html" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+        <a class="enlace-volver" href="index.html">Volver a la tienda</a>
+    </header>
+
+    <!-- Escenario dividido: marca a la izquierda, acceso a la derecha. -->
+    <main class="escenario-acceso">
+
+        <!-- Mitad izquierda: ambiente de marca con orbes animados. -->
+        <section class="panel-marca" aria-label="Computlalte">
+            <div class="trama-marca" aria-hidden="true"></div>
+            <span class="orbito-marca orbito-a" aria-hidden="true"></span>
+            <span class="orbito-marca orbito-b" aria-hidden="true"></span>
+
+            <div class="contenido-marca">
+                <p class="etiqueta-marca">Computlalte</p>
+                <h1 class="lema-marca">Bienvenido de vuelta<span class="punto-acento">.</span></h1>
+                <p class="descripcion-marca">Inicia sesión para gestionar el catálogo, revisar tus compras o continuar donde lo dejaste.</p>
+
+                <!-- Accesos de prueba: un clic llena el formulario. Solo se muestran si ACCESOS_DE_PRUEBA está activo en conexion.php. -->
+                <ul class="chips-credenciales" aria-label="Accesos de prueba" hidden>
+                    <li>
+                        <button class="chip-credencial" type="button" data-usuario="admin@computlalte.com" data-clave="Admin123$">
+                            <span>Administrador</span><code>admin@computlalte.com</code>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="chip-credencial" type="button" data-usuario="gerente@computlalte.com" data-clave="Gerente123$">
+                            <span>Gerente</span><code>gerente@computlalte.com</code>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="chip-credencial" type="button" data-usuario="cliente@computlalte.com" data-clave="Cliente123$">
+                            <span>Cliente</span><code>cliente@computlalte.com</code>
+                        </button>
+                    </li>
+                </ul>
+                <p class="nota-chips" hidden>Accesos rápidos solo para pruebas.</p>
+            </div>
+        </section>
+
+        <!-- Mitad derecha: tarjeta de vidrio con tres caras. -->
+        <section class="panel-formulario" aria-label="Inicio de sesión">
+            <div class="tarjeta-acceso" id="tarjeta-acceso">
+
+                <!-- Cara 1: formulario. -->
+                <div class="cara-acceso" id="cara-formulario">
+                    <h2 class="titulo-formulario">Iniciar sesión</h2>
+                    <p class="subtitulo-formulario">Escribe tus datos para entrar a tu cuenta. Prometemos no juzgar cuántas pestañas tienes abiertas.</p>
+
+                    <!-- novalidate: los errores los muestra el JS, no el navegador. -->
+                    <form id="formulario" novalidate>
+                        <div class="campo">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" autocomplete="username" placeholder="tu correo (ej. cliente@computlalte.com)" autocapitalize="none" spellcheck="false">
+                        </div>
+
+                        <div class="campo">
+                            <label for="clave">Contraseña</label>
+                            <div class="campo-clave">
+                                <input type="password" id="clave" autocomplete="current-password">
+                                <button type="button" id="ver-clave">Mostrar</button>
+                            </div>
+
+                            <!-- Indicador de seguridad en tiempo real, de Débil a Élite. -->
+                            <div class="medidor-clave" id="medidor-clave" hidden>
+                                <div class="pista-clave"><span class="relleno-clave" id="relleno-clave"></span></div>
+                                <p class="etiqueta-clave" id="etiqueta-clave" aria-live="polite"></p>
+                            </div>
+                        </div>
+
+                        <p id="mensaje" role="alert"></p>
+
+                        <button type="submit" id="entrar" class="boton-brillante">Iniciar sesión</button>
+
+                        <!-- Recuperación de contraseña: la solicitud la aprueba el administrador. -->
+                        <p class="fila-recuperar">
+                            <button type="button" id="olvidaste-clave" class="enlace-recuperar">¿Olvidaste tu contraseña?</button>
+                        </p>
+                        <p class="estado-solicitud-clave" id="estado-solicitud-clave" hidden role="status" aria-live="polite"></p>
+                    </form>
+
+                    <p id="registro">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+                </div>
+
+                <!-- Cara 2: verificación (el spinner se vuelve palomita). -->
+                <div class="cara-acceso cara-verificacion" id="cara-verificacion" hidden>
+                    <div class="sello-verificacion" aria-hidden="true">
+                        <svg viewBox="0 0 52 52">
+                            <circle class="anillo-verificacion" cx="26" cy="26" r="23"/>
+                            <path class="palomita-verificacion" d="M15 27l7 7 15-16"/>
+                        </svg>
+                    </div>
+                    <p class="texto-verificacion" id="texto-verificacion" role="status" aria-live="polite">Verificando credenciales…</p>
+                </div>
+
+                <!-- Cara 3: sesión iniciada, con los permisos del rol. -->
+                <div class="cara-acceso cara-sesion" id="cara-sesion" hidden>
+                    <p class="etiqueta-sesion">Sesión iniciada como</p>
+                    <p class="distintivo-rol" id="distintivo-rol"></p>
+                    <p class="nombre-rol" id="nombre-rol"></p>
+                    <p class="descripcion-rol" id="descripcion-rol"></p>
+
+                    <ul class="lista-permisos" id="lista-permisos" aria-label="Permisos de tu rol"></ul>
+
+                    <div class="acciones-sesion">
+                        <a id="enlace-destino" class="boton-brillante" href="index.html">Ir a la tienda</a>
+                        <button type="button" id="salir-sesion">¿No eres tú? Cerrar sesión</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de recuperación de contraseña. -->
+    <dialog class="modal-recuperacion" id="modal-recuperacion" aria-labelledby="titulo-recuperacion">
+        <form class="modal-recuperacion-caja" id="formulario-recuperacion" novalidate>
+            <header class="modal-recuperacion-cabecera">
+                <div>
+                    <p class="etiqueta-recuperacion">Recuperación de acceso</p>
+                    <h2 id="titulo-recuperacion">¿Olvidaste tu contraseña?</h2>
+                </div>
+                <button class="modal-recuperacion-cerrar" id="cerrar-recuperacion" type="button" aria-label="Cerrar">×</button>
+            </header>
+
+            <p class="texto-recuperacion">
+                Cuéntanos qué pasó. El administrador revisará tu solicitud y, si la aprueba,
+                te compartirá una contraseña temporal para volver a entrar.
+            </p>
+
+            <label class="campo">
+                <span>Correo electrónico</span>
+                <input type="email" id="correo-recuperacion" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+            </label>
+
+            <label class="campo">
+                <span>¿Por qué necesitas recuperar tu contraseña?</span>
+                <textarea id="razon-recuperacion" rows="3" maxlength="500" placeholder="Ej. Olvidé mi contraseña por andar de prisa"></textarea>
+            </label>
+
+            <p class="mensaje-recuperacion" id="mensaje-recuperacion" role="alert" aria-live="polite"></p>
+            <p class="estado-solicitud-clave" id="estado-recuperacion" role="status" aria-live="polite"></p>
+
+            <button type="submit" class="boton-brillante boton-enviar-recuperacion" id="enviar-recuperacion">Enviar solicitud</button>
+        </form>
+    </dialog>
+
+    <script src="js/navegacion.js?v=20261119"></script>
+    <script src="js/notificaciones.js?v=20261120"></script>
+    <script src="js/scripts-login-cinematico.js?v=20261202"></script>
+    
+</body>
+</html>
+
+

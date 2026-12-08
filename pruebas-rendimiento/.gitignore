@@ -1,0 +1,4 @@
+# El .gitignore de la raíz excluye las carpetas "dist". Los paneles HTML de
+# JMeter necesitan las suyas (Bootstrap, jQuery, SB Admin) para verse bien.
+!reportes/**/dist/
+!reportes/**/dist/**

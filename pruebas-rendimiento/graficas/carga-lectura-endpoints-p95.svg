@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="440" fill="#ffffff"/>
+<text x="20" y="28" font-size="20" font-weight="bold" fill="#1c1c1c">carga-lectura: p95 por petición</text>
+<text x="390" y="75" font-size="15" fill="#333" text-anchor="end">GET /api/datos.php</text>
+<rect x="400" y="60" width="440.0" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="848.0" y="75" font-size="14" fill="#333">623 ms</text>
+<text x="390" y="105" font-size="15" fill="#333" text-anchor="end">GET /api/productos-lista.php (catálogo)</text>
+<rect x="400" y="90" width="403.3" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="811.3" y="105" font-size="14" fill="#333">571 ms</text>
+<text x="390" y="135" font-size="15" fill="#333" text-anchor="end">GET /api/productos-lista.php</text>
+<rect x="400" y="120" width="392.0" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="800.0" y="135" font-size="14" fill="#333">555 ms</text>
+<text x="390" y="165" font-size="15" fill="#333" text-anchor="end">GET /api/bootstrap.php</text>
+<rect x="400" y="150" width="168.8" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="576.8" y="165" font-size="14" fill="#333">239 ms</text>
+<text x="390" y="195" font-size="15" fill="#333" text-anchor="end">GET /api/productos.php?id=N</text>
+<rect x="400" y="180" width="151.8" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="559.8" y="195" font-size="14" fill="#333">215 ms</text>
+<text x="390" y="225" font-size="15" fill="#333" text-anchor="end">GET /css/styles.css</text>
+<rect x="400" y="210" width="123.6" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="531.6" y="225" font-size="14" fill="#333">175 ms</text>
+<text x="390" y="255" font-size="15" fill="#333" text-anchor="end">GET /api/resenas.php?producto_id=N</text>
+<rect x="400" y="240" width="120.8" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="528.8" y="255" font-size="14" fill="#333">171 ms</text>
+<text x="390" y="285" font-size="15" fill="#333" text-anchor="end">GET /api/contenido.php</text>
+<rect x="400" y="270" width="110.9" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="518.9" y="285" font-size="14" fill="#333">157 ms</text>
+<text x="390" y="315" font-size="15" fill="#333" text-anchor="end">GET /index.html</text>
+<rect x="400" y="300" width="100.3" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="508.3" y="315" font-size="14" fill="#333">142 ms</text>
+<text x="390" y="345" font-size="15" fill="#333" text-anchor="end">GET /js/script.js</text>
+<rect x="400" y="330" width="88.3" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="496.3" y="345" font-size="14" fill="#333">125 ms</text>
+<text x="390" y="375" font-size="15" fill="#333" text-anchor="end">GET /ofertas.html</text>
+<rect x="400" y="360" width="77.7" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="485.7" y="375" font-size="14" fill="#333">110 ms</text>
+<text x="390" y="405" font-size="15" fill="#333" text-anchor="end">GET /accesorios.html</text>
+<rect x="400" y="390" width="60.7" height="16" rx="2" fill="#e2001a" fill-opacity="0.85"/>
+<text x="468.7" y="405" font-size="14" fill="#333">86 ms</text>
+</svg>

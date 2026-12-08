@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>html,body{background-color:#0a0a0a;color:#f2f2f2;margin:0}</style>
+<meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Computlalte: ofertas especiales en computadoras y accesorios de alto rendimiento.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Computlalte | Ofertas">
+    <meta property="og:description" content="Descuentos especiales en productos seleccionados de la tienda.">
+    <title>Computlalte | Ofertas</title>
+    <link rel="icon" type="image/png" href="imagenes/interfaz/favicon.png">
+    <link rel="preload" as="image" href="imagenes/anuncios/imagen-ofertas-add.jpg" fetchpriority="high">
+    <!-- Fuentes locales: se piden en paralelo al CSS para evitar el FOUT. -->
+    <link rel="preload" href="fuentes/orbitron-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fuentes/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fuentes.css?v=20261119">
+    <link rel="stylesheet" href="css/tokens.css?v=20261203">
+    <link rel="stylesheet" href="css/catalogo-accesorios.css?v=20261119">
+    <link rel="stylesheet" href="css/ofertas.css?v=20261130">
+    <link rel="stylesheet" href="css/micro-interacciones.css?v=20261119">
+    <link rel="stylesheet" href="css/notificaciones.css?v=20261205">
+    <link rel="stylesheet" href="css/editor-visual.css?v=20261123c">
+    <link rel="stylesheet" href="css/mega-menu.css?v=20261119">
+    <link rel="stylesheet" href="css/mejoras-tienda.css?v=20261205">
+    
+</head>
+<body class="pagina-ofertas">
+    <header class="encabezado-sitio" id="inicio">
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+            <div class="inicio-navegacion">
+                <button class="boton-icono boton-menu" type="button" aria-label="Abrir menú" aria-controls="menu-movil" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+                </button>
+                <a class="logotipo" href="index.html#inicio" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+            </div>
+            <ul class="enlaces-navegacion">
+                <li class="menu-desplegable menu-mega">
+                    <a class="enlace-navegacion" href="index.html#computadoras">Computadoras <svg class="flecha-desplegable" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
+                    <div class="contenido-mega" role="group" aria-label="Categorías de computadoras">
+                        <div class="mega-cuadricula">
+                            <a class="mega-opcion" href="index.html#juegos">
+                                <span class="mega-imagen">
+                                    <img src="imagenes/computadoras-gaming/pc-vengeance/pc-juego-corsair-vengeance-a7500-11.avif" alt="Computadora gamer con monitor y escritorio iluminado" loading="lazy">
+                                </span>
+                                <span class="mega-etiqueta">Para Juegos</span>
+                            </a>
+                            <a class="mega-opcion" href="index.html#desarrollo">
+                                <span class="mega-imagen">
+                                    <img src="imagenes/computadoras-uso-diario/asus-zeenbok-14/asus-zenbook-3.jpg" alt="Computadora portátil para desarrollo y programación" loading="lazy">
+                                </span>
+                                <span class="mega-etiqueta">Desarrollo</span>
+                            </a>
+                            <a class="mega-opcion" href="index.html#uso-diario">
+                                <span class="mega-imagen">
+                                    <img src="imagenes/computadoras-desarrollo/mac-macbook-pro-16/mac-macbook-pro-finish-select-202610-16inch-spaceblack.webp" alt="Computadora portátil para uso diario" loading="lazy">
+                                </span>
+                                <span class="mega-etiqueta">Uso Diario</span>
+                            </a>
+                        </div>
+                        <a class="mega-ver-todo boton-brillante" href="index.html#catalogo">
+                            Ver catálogo de computadoras
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                        </a>
+                    </div>
+                </li>
+                <li><a class="enlace-navegacion" href="accesorios.html">Accesorios</a></li>
+                <li class="menu-desplegable menu-ofertas">
+                    <a class="enlace-navegacion" href="#ofertas">Ofertas <svg class="flecha-desplegable" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
+                    <ul class="contenido-ofertas" aria-label="Ofertas">
+                        <li><a href="#ofertas-semana">Ofertas de la semana</a></li>
+                        <li><a href="#descuentos-educativos">Descuentos educativos</a></li>
+                        <li><a href="#promociones-especiales">Promociones especiales</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="iconos-navegacion" aria-label="Accesos rápidos">
+                <button class="boton-icono boton-abrir-busqueda" id="abrir-busqueda" type="button" aria-label="Buscar productos" aria-haspopup="dialog" aria-controls="modal-busqueda">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
+                </button>
+                <a class="boton-icono" href="cuenta.html" aria-label="Mi cuenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                </a>
+                <a class="boton-icono boton-carrito" href="carrito.html" aria-label="Carrito de compras">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                    <span class="indicador-carrito" aria-hidden="true" hidden></span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Anuncio principal de ofertas: la imagen cubre todo el fondo, como en
+         Computadoras y Accesorios. -->
+    <section class="seccion-anuncio anuncio-ofertas" aria-labelledby="titulo-anuncio-ofertas" data-editor-grupo="ofertas.hero" data-editor-titulo="Portada de Ofertas" data-editor-imagen="imagen_ofertas">
+        <div class="contenido-anuncio">
+            <p class="etiqueta-anuncio" data-contenido="ofertas.hero.etiqueta" data-etiqueta="Etiqueta">PRECIOS ESPECIALES</p>
+            <h1 id="titulo-anuncio-ofertas" data-contenido="ofertas.hero.titulo" data-etiqueta="Título">Ofertas</h1>
+            <p class="descripcion" data-contenido="ofertas.hero.descripcion" data-etiqueta="Descripción">Descuentos exclusivos en equipos y accesorios seleccionados. Aprovecha antes de que termine la promoción.</p>
+            <a href="#ofertas" class="boton-comprar boton-brillante" data-contenido="ofertas.hero.boton" data-etiqueta="Texto del botón">Ver ofertas ahora</a>
+        </div>
+    </section>
+
+    <main class="contenido-ofertas-pagina">
+        <section class="seccion-ofertas" id="ofertas" aria-labelledby="titulo-ofertas">
+            <div class="encabezado-ofertas" data-revelar data-editor-grupo="ofertas.intro" data-editor-titulo="Sección de ofertas" data-editor-secciones="true">
+                <p class="etiqueta-ofertas" data-contenido="ofertas.intro.etiqueta" data-etiqueta="Etiqueta">APROVECHA</p>
+                <h2 id="titulo-ofertas"><span data-contenido="ofertas.intro.titulo" data-etiqueta="Título">Ofertas</span> <span class="texto-rojo" data-contenido="ofertas.intro.acento" data-etiqueta="Título rojo">de la tienda</span></h2>
+                <p class="descripcion-ofertas" data-contenido="ofertas.intro.descripcion" data-etiqueta="Descripción">Tres selecciones con precio especial por tiempo limitado: para tu semana, para estudiar y para darte un gusto.</p>
+            </div>
+
+            <p class="ofertas-vacio" id="ofertas-vacio" hidden>Por ahora no hay ofertas activas. Vuelve pronto: el equipo renueva las promociones con frecuencia.</p>
+
+            <div class="contenedor-grupos-ofertas" id="rejilla-ofertas">
+                <section class="grupo-ofertas" id="ofertas-semana" aria-labelledby="titulo-ofertas-semana">
+                    <div class="encabezado-grupo-ofertas" data-revelar>
+                        <p class="etiqueta-ofertas">DESTACADAS</p>
+                        <h3 id="titulo-ofertas-semana">Ofertas <span class="texto-rojo">de la semana</span></h3>
+                        <p class="descripcion-grupo-ofertas">Los favoritos del momento, con descuento durante esta semana.</p>
+                    </div>
+                    <div class="rejilla-productos rejilla-ofertas" data-grupo-ofertas="semana" aria-label="Ofertas de la semana"></div>
+                </section>
+
+                <section class="grupo-ofertas" id="descuentos-educativos" aria-labelledby="titulo-descuentos-educativos">
+                    <div class="encabezado-grupo-ofertas" data-revelar>
+                        <p class="etiqueta-ofertas">PARA ESTUDIAR</p>
+                        <h3 id="titulo-descuentos-educativos">Descuentos <span class="texto-rojo">educativos</span></h3>
+                        <p class="descripcion-grupo-ofertas">Equipos pensados para clases, programación y trabajo académico.</p>
+                    </div>
+                    <div class="rejilla-productos rejilla-ofertas" data-grupo-ofertas="educativo" aria-label="Descuentos educativos"></div>
+                </section>
+
+                <section class="grupo-ofertas" id="promociones-especiales" aria-labelledby="titulo-promociones-especiales">
+                    <div class="encabezado-grupo-ofertas" data-revelar>
+                        <p class="etiqueta-ofertas">SELECCIÓN PREMIUM</p>
+                        <h3 id="titulo-promociones-especiales">Promociones <span class="texto-rojo">especiales</span></h3>
+                        <p class="descripcion-grupo-ofertas">Oportunidades puntuales en equipos y accesorios de gama alta.</p>
+                    </div>
+                    <div class="rejilla-productos rejilla-ofertas" data-grupo-ofertas="especial" aria-label="Promociones especiales"></div>
+                </section>
+            </div>
+
+            <p class="enlace-volver-tienda"><a href="index.html#catalogo">Seguir explorando la tienda</a></p>
+        </section>
+    </main>
+
+    <dialog class="modal-producto" id="modal-producto" aria-labelledby="modal-titulo" tabindex="-1">
+        <div class="contenido-modal-producto">
+            <section class="galeria-producto" aria-label="Galería de imágenes del producto">
+                <div class="marco-imagen-producto">
+                    <img class="imagen-principal-producto" id="imagen-principal-producto" alt="">
+                    <button class="control-galeria control-galeria-anterior" id="imagen-anterior" type="button" aria-label="Ver imagen anterior">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+                    </button>
+                    <button class="control-galeria control-galeria-siguiente" id="imagen-siguiente" type="button" aria-label="Ver imagen siguiente">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                    </button>
+                </div>
+                <div class="miniaturas-producto" id="miniaturas-producto" role="group" aria-label="Miniaturas. También puedes usar las flechas sobre la imagen"></div>
+            </section>
+            <section class="informacion-producto">
+                <div class="encabezado-detalle-producto">
+                    <div>
+                        <p class="categoria-producto" id="categoria-producto"></p>
+                        <h2 id="modal-titulo"></h2>
+                    </div>
+                    <button class="reseñas-modal" id="reseñas-modal" type="button" aria-label="Ver reseñas del producto" title="Ver reseñas del producto"></button>
+                    <button class="boton-cerrar-modal" id="cerrar-modal-producto" type="button" aria-label="Cerrar detalles">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                    </button>
+                </div>
+                <p class="precio-producto" id="precio-producto"></p>
+                <p class="descripcion-producto" id="descripcion-producto"></p>
+                <div class="listas-detalles-producto" id="listas-detalles-producto">
+                    <section class="lista-detalle">
+                        <h3>Características clave</h3>
+                        <ul id="caracteristicas-producto"></ul>
+                    </section>
+                    <section class="lista-detalle">
+                        <h3>Especificaciones técnicas</h3>
+                        <ul id="especificaciones-producto"></ul>
+                    </section>
+                </div>
+                <button class="boton-mostrar-mas" id="alternar-detalles" type="button" aria-expanded="false" aria-controls="listas-detalles-producto" hidden>Mostrar más</button>
+
+                <!-- Personalización de equipos: los accesorios no muestran esta sección. -->
+                <section class="personalizacion-producto" id="personalizacion-producto" aria-labelledby="titulo-personalizacion">
+                    <div class="encabezado-personalizacion">
+                        <div class="texto-personalizacion">
+                            <h3 id="titulo-personalizacion">Personaliza tu equipo</h3>
+                            <p id="ayuda-personalizacion">Haz clic para mejorar tu equipo</p>
+                        </div>
+                        <button class="boton-personalizacion" id="alternar-personalizacion" type="button" aria-expanded="false" aria-controls="opciones-personalizacion">
+                            <span class="texto-boton-personalizacion">Personalizar ahora</span>
+                            <svg class="flecha-personalizacion" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                        </button>
+                    </div>
+
+                    <div class="contenedor-opciones-personalizacion" id="opciones-personalizacion">
+                        <div class="interior-opciones-personalizacion">
+                            <p class="total-personalizacion" id="total-personalizacion" role="status" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <button class="boton-comprar-modal boton-brillante" id="comprar-producto" type="button">Comprar ahora</button>
+                <p class="estado-compra-producto" id="estado-compra-producto" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+    </dialog>
+
+    <!-- Modal de reseñas del producto (flotante, glassmorphism). -->
+    <dialog class="modal-resenas" id="modal-resenas" aria-labelledby="titulo-resenas" tabindex="-1">
+        <div class="contenido-modal-resenas">
+            <header class="encabezado-resenas">
+                <div>
+                    <p class="etiqueta-resenas">RESEÑAS DEL PRODUCTO</p>
+                    <h2 id="titulo-resenas">Reseñas</h2>
+                    <p class="promedio-resenas" id="promedio-resenas">0.0 ★</p>
+                </div>
+                <button class="boton-cerrar-modal" id="cerrar-modal-resenas" type="button" aria-label="Cerrar reseñas">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+            </header>
+            <div class="lista-resenas" id="lista-resenas"></div>
+            <div class="acciones-resenas">
+                <p class="aviso-resena" id="aviso-resena" hidden>Necesitas <a href="login.html">iniciar sesión</a> para dejar tu reseña.</p>
+                <button class="boton-escribir-resena" id="escribir-resena" type="button">Escribir una reseña</button>
+            </div>
+            <form class="form-resena" id="form-resena" hidden>
+                <p class="publicar-como" id="resena-como" hidden></p>
+                <div class="campo-resena">
+                    <span>Calificación</span>
+                    <div class="estrellas-resena" id="estrellas-resena" role="group" aria-label="Elige tu calificación">
+                        <button type="button" data-valor="1" aria-label="1 estrella" aria-pressed="false">★</button>
+                        <button type="button" data-valor="2" aria-label="2 estrellas" aria-pressed="false">★</button>
+                        <button type="button" data-valor="3" aria-label="3 estrellas" aria-pressed="false">★</button>
+                        <button type="button" data-valor="4" aria-label="4 estrellas" aria-pressed="false">★</button>
+                        <button type="button" data-valor="5" aria-label="5 estrellas" aria-pressed="false">★</button>
+                    </div>
+                </div>
+                <label class="campo-resena">
+                    <span>Comentario</span>
+                    <textarea id="resena-comentario" rows="3" maxlength="500" placeholder="¿Qué te pareció este producto? (opcional)"></textarea>
+                </label>
+                <div class="acciones-form-resena">
+                    <button class="boton-cancelar-resena" id="cancelar-resena" type="button">Cancelar</button>
+                    <button class="boton-enviar-resena boton-brillante" type="submit">Enviar reseña</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog class="modal-busqueda" id="modal-busqueda" aria-labelledby="titulo-busqueda" tabindex="-1">
+        <div class="contenido-busqueda">
+            <div class="encabezado-busqueda">
+                <div>
+                    <p class="etiqueta-busqueda">CATÁLOGO COMPUTLALTE</p>
+                    <h2 id="titulo-busqueda">Buscar productos</h2>
+                </div>
+                <button class="boton-cerrar-modal" id="cerrar-busqueda" type="button" aria-label="Cerrar búsqueda">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+            </div>
+            <label class="etiqueta-campo-busqueda" for="campo-busqueda">¿Qué estás buscando?</label>
+            <input class="campo-busqueda" id="campo-busqueda" type="search" autocomplete="off" placeholder="Escribe un producto, marca o componente" aria-autocomplete="list" aria-controls="resultados-busqueda">
+            <p class="estado-busqueda" id="estado-busqueda" role="status" aria-live="polite">Empieza a escribir para ver sugerencias.</p>
+            <div class="resultados-busqueda" id="resultados-busqueda" role="listbox" aria-label="Productos vistos y sugerencias"></div>
+            <div class="historial-busqueda" id="historial-busqueda" hidden>
+                <div class="encabezado-historial">
+                    <p class="titulo-historial">Búsquedas recientes</p>
+                    <button class="boton-limpiar-historial" id="limpiar-historial" type="button">Borrar historial</button>
+                </div>
+                <div class="etiquetas-historial" id="etiquetas-historial"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <div class="menu-movil" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="true" inert>
+        <div class="encabezado-menu-movil">
+            <a class="logotipo" href="index.html#inicio" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+            <button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar menú">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+        </div>
+        <nav class="navegacion-movil" aria-label="Navegación móvil">
+            <div>
+                <button class="enlace-movil boton-acordeon" type="button" aria-expanded="false" aria-controls="opciones-movil">
+                    <span>Computadoras</span>
+                    <svg class="flecha-acordeon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <div class="submenu-movil" id="opciones-movil" inert>
+                    <a href="index.html#juegos">Para Juegos</a>
+                    <a href="index.html#desarrollo">Desarrollo</a>
+                    <a href="index.html#uso-diario">Uso Diario</a>
+                </div>
+            </div>
+            <a class="enlace-movil" href="accesorios.html">Accesorios</a>
+            <a class="enlace-movil" href="#ofertas">Ofertas</a>
+        </nav>
+        <div class="pie-menu-movil">COMPUTLALTE SOMOS TU MEJOR OPCIÓN<span class="corazon">❤</span></div>
+    </div>
+
+    <footer class="pie-sitio">
+        <div class="contenido-pie">
+            <div class="marca-pie">
+                <a class="logotipo-pie" href="index.html#inicio" aria-label="Computlalte, inicio"><span>COMPU</span><b>TLALTE</b></a>
+                <p class="lema-pie">Computadoras y accesorios de alto rendimiento para juegos, desarrollo y uso diario.</p>
+            </div>
+
+            <nav class="columna-pie" aria-labelledby="titulo-pie-tienda">
+                <h2 class="titulo-pie" id="titulo-pie-tienda">Tienda</h2>
+                <ul>
+                    <li><a href="index.html#computadoras">Computadoras</a></li>
+                    <li><a href="accesorios.html">Accesorios</a></li>
+                    <li><a href="#ofertas">Ofertas</a></li>
+                    <li><a href="cuenta.html">Mi cuenta</a></li>
+                </ul>
+            </nav>
+
+            <div class="columna-pie">
+                <h2 class="titulo-pie">Contacto</h2>
+                <ul>
+                    <li><a href="mailto:contacto@computlalte.com">contacto@computlalte.com</a></li>
+                    <li>Lun a Vie · 9:00 a 18:00</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pie-inferior">
+            <p>© 2026 Computlalte. Todos los derechos reservados.</p>
+            <p class="lema-corto">SOMOS TU MEJOR OPCIÓN <span class="corazon-pie">❤</span></p>
+        </div>
+    </footer>
+
+    <!-- Encuesta de satisfacción (flotante, discreta). -->
+    <div class="encuesta-sitio oculta" id="encuesta-sitio" hidden role="dialog" aria-label="Encuesta de satisfacción">
+        <button class="encuesta-cerrar" id="encuesta-cerrar" type="button" aria-label="Cerrar encuesta">×</button>
+        <p class="encuesta-titulo">¿Cómo fue tu experiencia en Computlalte?</p>
+        <div class="encuesta-estrellas" id="encuesta-estrellas">
+            <button type="button" data-valor="1" aria-label="1 estrella">★</button>
+            <button type="button" data-valor="2" aria-label="2 estrellas">★</button>
+            <button type="button" data-valor="3" aria-label="3 estrellas">★</button>
+            <button type="button" data-valor="4" aria-label="4 estrellas">★</button>
+            <button type="button" data-valor="5" aria-label="5 estrellas">★</button>
+        </div>
+        <label class="encuesta-campo">
+            <span>¿Qué tan fácil te resultó comprar?</span>
+            <select id="encuesta-facilidad">
+                <option value="">Sin responder</option>
+                <option value="5">Muy fácil</option>
+                <option value="4">Fácil</option>
+                <option value="3">Normal</option>
+                <option value="2">Complicado</option>
+                <option value="1">Muy complicado</option>
+            </select>
+        </label>
+        <label class="encuesta-campo">
+            <span>¿Qué fue lo más difícil o qué mejorarías? (opcional)</span>
+            <textarea id="encuesta-comentario" rows="2" maxlength="400"></textarea>
+        </label>
+        <button class="encuesta-enviar boton-brillante" id="encuesta-enviar" type="button">Enviar</button>
+        <p class="encuesta-gracias" id="encuesta-gracias" hidden>¡Gracias por tu feedback!</p>
+    </div>
+
+    <!-- Sesión, configuración y permisos; el catálogo se carga por fetch. -->
+    <script src="api/bootstrap.php?v=20261119" fetchpriority="high"></script>
+    <script src="js/tienda-datos.js?v=20261123e" defer></script>
+    <script src="js/notificaciones.js?v=20261205" defer></script>
+    <script src="js/overlay-carga.js?v=20261119" defer></script>
+    <script src="js/script.js?v=20261205" defer></script>
+    <script src="js/encuesta.js?v=20261203" defer></script>
+    <script src="js/contador-carrito.js?v=20261205" defer></script>
+    <!-- Revelado al hacer scroll de las tarjetas del catálogo. -->
+    <script src="js/micro-interacciones.js?v=20261205" defer></script>
+    <!-- Lápices de edición visual (solo administrador). -->
+    <script src="js/editor-visual.js?v=20261203" defer></script>
+    
+</body>
+</html>
+
+
