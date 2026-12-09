@@ -2555,3 +2555,86 @@ window.mostrarAccesorios = mostrarAccesorios;
 window.mostrarOfertas = mostrarOfertas;
 window.aplicarCategoriaComputadoras = aplicarCategoriaComputadoras;
 window.crearTarjetaProducto = crearTarjetaProducto;
+
+// Zoom de la imagen del producto: un clic acerca la imagen justo donde se
+// hizo clic, el cursor (o el dedo) la desplaza y otro clic la devuelve a su
+// tamaño. Se restablece solo al cambiar de imagen o cerrar el modal.
+(function iniciarZoomImagenProducto() {
+    const imagen = document.querySelector("#imagen-principal-producto");
+    const marco = imagen && imagen.closest(".marco-imagen-producto");
+    const modal = document.querySelector("#modal-producto");
+    if (!imagen || !marco) {
+        return;
+    }
+    const ESCALA = 2.4;
+    let activo = false;
+    let arrastre = null;
+
+    function mover(evento) {
+        const caja = marco.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((evento.clientX - caja.left) / caja.width) * 100));
+        const y = Math.max(0, Math.min(100, ((evento.clientY - caja.top) / caja.height) * 100));
+        imagen.style.transformOrigin = `${x}% ${y}%`;
+    }
+
+    function restablecer() {
+        activo = false;
+        arrastre = null;
+        marco.classList.remove("con-zoom");
+        imagen.style.transform = "";
+        imagen.style.transformOrigin = "";
+    }
+
+    function alternar(evento) {
+        if (!imagen.getAttribute("src")) {
+            return;
+        }
+        if (activo) {
+            restablecer();
+            return;
+        }
+        activo = true;
+        mover(evento);
+        marco.classList.add("con-zoom");
+        imagen.style.transform = `scale(${ESCALA})`;
+    }
+
+    marco.addEventListener("pointerdown", (evento) => {
+        if (evento.target.closest(".control-galeria")) {
+            return;
+        }
+        arrastre = { x: evento.clientX, y: evento.clientY, movido: false };
+    });
+    marco.addEventListener("pointermove", (evento) => {
+        if (!activo) {
+            return;
+        }
+        if (arrastre && Math.hypot(evento.clientX - arrastre.x, evento.clientY - arrastre.y) > 6) {
+            arrastre.movido = true;
+        }
+        // Con ratón basta pasar el cursor; en táctil se arrastra el dedo.
+        if (evento.pointerType === "mouse" || arrastre) {
+            mover(evento);
+        }
+    });
+    marco.addEventListener("click", (evento) => {
+        if (evento.target.closest(".control-galeria")) {
+            return;
+        }
+        const fueArrastre = arrastre && arrastre.movido;
+        arrastre = null;
+        if (!fueArrastre) {
+            alternar(evento);
+        }
+    });
+    marco.addEventListener("pointerleave", (evento) => {
+        if (evento.pointerType === "mouse" && activo) {
+            imagen.style.transformOrigin = "50% 50%";
+        }
+    });
+
+    new MutationObserver(restablecer).observe(imagen, { attributes: true, attributeFilter: ["src"] });
+    if (modal) {
+        modal.addEventListener("close", restablecer);
+    }
+})();

@@ -280,3 +280,70 @@ body:has(.encuesta-sitio:not(.oculta):not([hidden])) .boton-volver-arriba {
         animation: none;
     }
 }
+
+/* =========================================================
+   Zoom de la imagen del producto (modal)
+   Lupa discreta: acerca donde haces clic y se mueve con el cursor.
+   ========================================================= */
+.marco-imagen-producto {
+    cursor: zoom-in;
+    touch-action: pan-y;
+}
+
+.marco-imagen-producto .imagen-principal-producto {
+    transition: transform var(--duracion-media, 420ms) var(--curva-suave, ease),
+        transform-origin 120ms linear;
+    will-change: transform;
+}
+
+.marco-imagen-producto.con-zoom {
+    cursor: zoom-out;
+    touch-action: none;
+}
+
+.marco-imagen-producto.con-zoom .imagen-principal-producto {
+    transition: transform var(--duracion-media, 420ms) var(--curva-suave, ease),
+        transform-origin 60ms linear;
+}
+
+/* Con zoom activo las flechas estorban: se ocultan hasta volver a 1x. */
+.marco-imagen-producto.con-zoom .control-galeria {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/* Pista sutil de que la imagen se puede ampliar. */
+.marco-imagen-producto::after {
+    content: "Clic para ampliar";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 10px;
+    background: var(--vidrio-forte, rgb(15 15 15 / 84%));
+    border: 1px solid var(--vidrio-borde, rgb(255 255 255 / 9%));
+    border-radius: var(--radio-perla, 999px);
+    color: var(--color-atenuado, #a3a3a3);
+    font-family: var(--fuente-interfaz, sans-serif);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duracion-rapida, 260ms) ease;
+}
+
+.marco-imagen-producto:hover:not(.con-zoom)::after {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .marco-imagen-producto::after {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marco-imagen-producto .imagen-principal-producto,
+    .marco-imagen-producto.con-zoom .imagen-principal-producto {
+        transition: none;
+    }
+}
